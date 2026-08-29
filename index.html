@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Le Choix du Cœur — Formulaire de découverte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;600;700&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F6F1E6;
+    --cream-soft:#FBF8F1;
+    --paper:#FFFEFB;
+    --ink:#2B2621;
+    --ink-soft:#786F60;
+    --gold:#E9C57D;
+    --gold-deep:#C9A055;
+    --gold-line:#EFDFB8;
+    --line:#E4DCC9;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    .wordmark-svg{clip-path:none !important;}
+    .pen-dot{display:none !important;}
+    .confirm-badge{transform:scale(1) !important;}
+  }
+
+  .wrap{max-width:720px; margin:0 auto; padding:48px 24px 100px;}
+
+  /* Letterhead */
+  .letterhead{text-align:center; margin-bottom:34px;}
+  .letterhead .rule{width:150px; height:1px; background:var(--gold-line); margin:0 auto 14px;}
+  .letterhead .rule.bottom{margin:14px auto 0;}
+  .wordmark-box{position:relative; display:inline-block; line-height:0;}
+  .wordmark-svg{
+    display:block;
+    width:clamp(230px, 46vw, 360px);
+    height:auto;
+    overflow:visible;
+    fill:var(--ink);
+    clip-path:inset(0 100% 0 0);
+    animation:revealText 2.1s cubic-bezier(.65,.05,.36,1) forwards;
+  }
+  @keyframes revealText{ to{ clip-path:inset(0 -2% 0 0); } }
+  .pen-dot{
+    position:absolute;
+    width:8px; height:8px; border-radius:50%;
+    background:var(--gold);
+    top:40%; left:0;
+    box-shadow:0 0 7px 1px rgba(176,141,79,.55);
+    animation:penMove 2.1s cubic-bezier(.65,.05,.36,1) forwards;
+  }
+  @keyframes penMove{ 0%{left:0%; opacity:1;} 90%{opacity:1;} 100%{left:99%; opacity:0;} }
+  .subtitle{
+    font-family:'Playfair Display', serif;
+    font-size:11px;
+    letter-spacing:5px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    text-transform:uppercase;
+  }
+
+  .intro-note{
+    text-align:center;
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:17px;
+    line-height:1.6;
+    max-width:560px;
+    margin:0 auto 40px;
+  }
+  .intro-note strong{color:var(--ink); font-style:normal;}
+
+  /* Progress */
+  .progress-row{
+    display:flex; align-items:center; justify-content:center;
+    gap:8px; margin-bottom:6px; flex-wrap:wrap;
+  }
+  .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--gold-line);
+    transition:background .3s, transform .3s;
+  }
+  .dot.done{background:var(--gold);}
+  .dot.active{background:var(--gold-deep); transform:scale(1.5);}
+  .step-label{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-size:12px;
+    color:var(--gold-deep);
+    margin-bottom:2px;
+  }
+  .chapter-title{
+    text-align:center;
+    font-family:'Playfair Display', serif;
+    font-weight:600;
+    font-size:30px;
+    margin:6px 0 8px;
+  }
+  .chapter-kicker{
+    text-align:center;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:34px;
+    font-size:17px;
+  }
+
+  /* Card */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:46px 26px 46px 26px / 26px 46px 26px 46px;
+    box-shadow:0 22px 48px -26px rgba(43,38,33,.22);
+    padding:42px 40px;
+    animation:fadeIn .45s ease;
+  }
+  @media (max-width:600px){ .card{padding:30px 22px; border-radius:34px 20px 34px 20px / 20px 34px 20px 34px;} }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .field{margin-bottom:30px;}
+  .field:last-child{margin-bottom:0;}
+  .field-label{
+    font-family:'Playfair Display', serif;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:10px;
+    display:block;
+  }
+  .field-hint{
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:15px;
+    margin:-6px 0 10px;
+    display:block;
+  }
+
+  input[type=text], input[type=email], input[type=tel], input[type=date], textarea{
+    width:100%;
+    font-family:'Cormorant Garamond', serif;
+    font-size:18px;
+    color:var(--ink);
+    background:transparent;
+    border:none;
+    border-bottom:1px solid var(--gold-line);
+    padding:8px 2px;
+    outline:none;
+    transition:border-color .25s;
+  }
+  input:focus, textarea:focus{border-color:var(--gold-deep);}
+  textarea{
+    border:1px solid var(--gold-line);
+    background:var(--cream-soft);
+    padding:14px 18px;
+    resize:vertical;
+    min-height:78px;
+    border-radius:22px 14px 22px 14px / 14px 22px 14px 22px;
+  }
+  ::placeholder{color:#B7AE9C; font-style:italic;}
+
+  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:0 30px;}
+  @media (max-width:560px){ .two-col{grid-template-columns:1fr; gap:0;} }
+  .person-heading{
+    font-family:'Playfair Display', serif;
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    margin:0 0 18px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--gold-line);
+  }
+
+  .chip-group{display:flex; flex-wrap:wrap; gap:11px;}
+  .chip{
+    border:1px solid var(--gold-line);
+    background:var(--cream-soft);
+    color:var(--ink);
+    font-family:'Cormorant Garamond', serif;
+    font-size:16px;
+    padding:10px 20px;
+    cursor:pointer;
+    user-select:none;
+    transition:all .2s;
+    border-radius:999px;
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+  }
+  .chip:hover{border-color:var(--gold-deep); transform:translateY(-1px);}
+  .chip.selected{
+    background:#FBF3E2;
+    border-color:var(--gold-deep);
+    color:var(--ink);
+  }
+  .chip-badge{
+    position:absolute;
+    top:-8px; right:-8px;
+    width:22px; height:22px;
+    border-radius:50%;
+    background:#fff;
+    border:1px solid var(--gold-line);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 2px 6px rgba(43,38,33,.15);
+    opacity:0;
+    transform:scale(0) rotate(-15deg);
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1), opacity .2s;
+  }
+  .chip.selected .chip-badge{
+    opacity:1;
+    transform:scale(1) rotate(0deg);
+  }
+  .chip-badge svg{width:12px; height:12px; display:block;}
+  .chip-badge path{fill:var(--gold-deep);}
+
+  .autre-input{margin-top:12px;}
+
+  /* Nav */
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:38px; padding-top:24px; border-top:1px solid var(--line);
+  }
+  .nav-link{
+    font-family:'Playfair Display', serif;
+    font-size:14px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    background:none; border:none; cursor:pointer;
+    display:flex; align-items:center; gap:8px;
+    padding:6px 2px;
+    transition:opacity .2s;
+  }
+  .nav-link:hover{opacity:.65;}
+  .nav-link.disabled{opacity:.25; cursor:default; pointer-events:none;}
+  .nav-link .arrow{font-family:'Cormorant Garamond', serif; font-size:19px;}
+
+  .save-note{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    font-style:italic;
+    margin-top:16px;
+    min-height:16px;
+    transition:opacity .4s;
+  }
+
+  /* Recap */
+  .recap h3{
+    font-family:'Playfair Display', serif;
+    font-size:14px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--gold-deep);
+    border-bottom:1px solid var(--gold-line);
+    padding-bottom:8px;
+    margin:32px 0 14px;
+  }
+  .recap h3:first-child{margin-top:0;}
+  .qa{margin-bottom:14px;}
+  .qa .q{font-style:italic; color:var(--ink-soft); font-size:16px;}
+  .qa .a{font-size:18px;}
+  .closing-msg{
+    text-align:center; font-style:italic; color:var(--ink-soft);
+    margin:34px 0; line-height:1.7;
+  }
+  .action-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:28px;}
+  .btn{
+    font-family:'Playfair Display', serif;
+    font-size:13px; letter-spacing:1.5px; text-transform:uppercase;
+    padding:14px 26px;
+    border:1px solid var(--gold-deep);
+    background:transparent; color:var(--gold-deep);
+    cursor:pointer; transition:all .2s; border-radius:999px;
+  }
+  .btn.primary{background:var(--gold-deep); color:#fff;}
+  .btn.is-sending{opacity:.85; cursor:default;}
+  .btn-spinner{
+    display:inline-block;
+    width:13px; height:13px;
+    border:2px solid rgba(255,255,255,.5);
+    border-top-color:#fff;
+    border-radius:50%;
+    vertical-align:-2px;
+    margin-right:6px;
+    animation:spin .7s linear infinite;
+  }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .confirm-card{ animation:fadeIn .5s ease; }
+  .confirm-badge{
+    width:64px; height:64px;
+    margin:0 auto 18px;
+    border-radius:50%;
+    background:#FBF3E2;
+    border:1px solid var(--gold-line);
+    display:flex; align-items:center; justify-content:center;
+    transform:scale(0);
+    animation:confirmPop .55s cubic-bezier(.34,1.56,.64,1) .1s forwards;
+  }
+  .confirm-badge svg{width:26px; height:26px;}
+  @keyframes confirmPop{ to{ transform:scale(1); } }
+  .demo-note{
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:14px;
+    color:var(--ink-soft);
+    font-style:italic;
+  }
+  .demo-note code{
+    font-style:normal;
+    background:var(--cream-soft);
+    padding:1px 6px;
+    border-radius:4px;
+    color:var(--ink);
+  }
+  .btn:hover{opacity:.8;}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="letterhead">
+    <div class="rule"></div>
+    <div class="wordmark-box">
+      <svg class="wordmark-svg" viewBox="-29.0 -219.2 1156.2 264.2" preserveAspectRatio="xMidYMid meet" aria-label="Le Choix du Cœur">
+        <path d="M0 10.6 L0 10.6 Q0 0.8 17.8 -15.2 Q35.6 -31.2 54.4 -34.4 L54.4 -34.4 Q58.2 -39.2 66.8 -50.6 Q75.4 -62 80.8 -68.8 L80.8 -68.8 Q97.8 -91.2 108 -102.6 L108 -102.6 Q67.2 -91.8 24.6 -91.8 L24.6 -91.8 Q15.8 -91.8 15.8 -94.4 L15.8 -94.4 Q15.8 -95.8 18.2 -97.4 Q20.6 -99 22.8 -99 L22.8 -99 Q33.6 -97.6 43.4 -97.6 L43.4 -97.6 Q75.6 -97.6 113.4 -108.8 L113.4 -108.8 Q149.6 -148.4 174.6 -148.4 L174.6 -148.4 Q185 -148.4 185 -143.6 L185 -143.6 Q185 -137 166.4 -125.8 Q147.8 -114.6 119.2 -105.8 L119.2 -105.8 Q108.8 -93.4 89.2 -67 Q69.6 -40.6 65 -34.8 L65 -34.8 Q83.4 -34 96.8 -22.4 L96.8 -22.4 Q102.4 -17.8 107.6 -13.2 L107.6 -13.2 Q120.4 -2.2 134.8 -2.2 L134.8 -2.2 Q141.6 -2.2 149.7 -6.5 Q157.8 -10.8 158.9 -10.8 Q160 -10.8 160 -9.8 L160 -9.8 Q160 -6.2 149.8 -1.9 Q139.6 2.4 129.6 2.4 Q119.6 2.4 111.6 -0.9 Q103.6 -4.2 98.3 -9 Q93 -13.8 88 -18.6 L88 -18.6 Q76.2 -30.4 62.4 -31.4 L62.4 -31.4 Q44.6 -8.8 31 3.6 Q17.4 16 6.8 16 L6.8 16 Q0 16 0 10.6 M8.2 10.6 L8.2 10.6 Q15.2 10.6 25.8 0 Q36.4 -10.6 51.6 -30.6 L51.6 -30.6 Q36 -27 20.3 -13.1 Q4.6 0.8 4.6 7.8 L4.6 7.8 Q4.6 10.6 8.2 10.6 M171 -144.8 L171 -144.8 Q153.2 -144.8 124.8 -112.6 L124.8 -112.6 Q147.2 -120.2 162.5 -128.8 Q177.8 -137.4 177.8 -142 L177.8 -142 Q177.8 -144.8 171 -144.8 M220.8 -29 L225.8 -33.2 Q227.2 -34.2 228.4 -34.2 Q229.6 -34.2 229.6 -32.8 L229.6 -32.8 L229.6 -32.4 Q208.8 -15.2 195 -6.6 Q181.2 2 170 2 L170 2 Q161 2 161 -6.8 L161 -6.8 Q161 -19.8 174.2 -33.5 Q187.4 -47.2 196.4 -47.2 L196.4 -47.2 Q201.4 -47.2 201.4 -41.6 L201.4 -41.6 Q200.4 -30.6 169.8 -12 L169.8 -12 L169.8 -10 Q169.8 -3.4 176.7 -3.4 Q183.6 -3.4 191.6 -8 L191.6 -8 Q207.2 -17.2 220.8 -29 L220.8 -29 M191.2 -41 L191.2 -41 Q186.8 -41 179.9 -33.6 Q173 -26.2 170.6 -16.8 L170.6 -16.8 Q180.2 -22.6 186.8 -29.1 Q193.4 -35.6 193.4 -38.3 Q193.4 -41 191.2 -41 M257.4 -72.8 L257.4 -72.8 Q268 -72.8 280.6 -76.2 L280.6 -76.2 Q304.2 -103.2 330.9 -121.9 Q357.6 -140.6 376 -140.6 L376 -140.6 Q385.2 -140.6 385.2 -136 L385.2 -136 Q385.2 -129.8 371.2 -118.2 Q357.2 -106.6 334.8 -94.4 Q312.4 -82.2 290.8 -75 L290.8 -75 Q274.6 -56.2 264.6 -38.6 Q254.6 -21 254.6 -9.6 L254.6 -9.6 Q254.6 6.4 275 6.4 L275 6.4 Q286.4 6.4 300.2 -0.8 Q314 -8 323 -15 L323 -15 Q325 -16.4 326.5 -16.4 Q328 -16.4 328 -14.8 L328 -14.8 Q328 -13.8 327.2 -13 L327.2 -13 Q317.8 -6.2 310.5 -1.8 Q303.2 2.6 291.4 6.9 Q279.6 11.2 268.8 11.2 L268.8 11.2 Q243.6 11.2 243.6 -8.2 L243.6 -8.2 Q243.6 -31.6 276 -70.8 L276 -70.8 Q266.4 -68.4 257.6 -67.8 L257.6 -67.8 Q255.2 -68.2 255.2 -70.4 Q255.2 -72.6 257.4 -72.8 M369.8 -135 L369.8 -135 Q358 -135 337.1 -119.3 Q316.2 -103.6 295.8 -80.8 L295.8 -80.8 Q314.4 -87.4 333.3 -98.1 Q352.2 -108.8 363.6 -118.3 Q375 -127.8 375 -132.2 L375 -132.2 Q375 -135 369.8 -135 M406.8 -29.8 L411.2 -33.4 Q412.6 -34.4 413.8 -34.4 Q415 -34.4 415 -33.2 L415 -33.2 L415 -32.6 Q399.2 -19.4 384 -9 L384 -9 Q368.8 2.6 362.9 2.6 Q357 2.6 357 -2.2 L357 -2.2 Q357 -7.4 364.6 -19.8 Q372.2 -32.2 372.2 -33.1 Q372.2 -34 371.4 -34 L371.4 -34 Q368.8 -34 355.5 -22.5 Q342.2 -11 332.2 -1.2 L332.2 -1.2 Q328.4 2.2 326.9 2.2 Q325.4 2.2 325.4 0 Q325.4 -2.2 328 -5.6 L328 -5.6 L397.8 -112 Q400 -115.4 403.7 -115.4 Q407.4 -115.4 407.4 -113 L407.4 -113 Q407.4 -111.6 406.3 -110 Q405.2 -108.4 392.8 -90.9 Q380.4 -73.4 378.5 -70.2 Q376.6 -67 361.1 -43.8 Q345.6 -20.6 344.7 -19.3 Q343.8 -18 343.8 -17.2 Q343.8 -16.4 344.5 -16.4 Q345.2 -16.4 345.4 -16.6 L345.4 -16.6 Q351.8 -23 362.9 -31.5 Q374 -40 378.2 -40 L378.2 -40 Q379.8 -40 381 -38.9 Q382.2 -37.8 382.2 -35.3 Q382.2 -32.8 374.4 -21.7 Q366.6 -10.6 366.6 -7.3 Q366.6 -4 368.7 -4 Q370.8 -4 379.2 -9.6 L379.2 -9.6 Q394.2 -19.6 406.8 -29.8 L406.8 -29.8 M426.4 -17.2 L426.4 -17.2 Q437.6 -17.2 453.2 -29.8 L453.2 -29.8 L456.6 -28.8 Q437 -12.4 422.8 -12.4 L422.8 -12.4 Q421.2 -12.4 420.4 -12.6 L420.4 -12.6 Q415 -6 408.6 -1.9 Q402.2 2.2 397.4 2.2 L397.4 2.2 Q389.8 2.2 389.8 -6.3 Q389.8 -14.8 404 -29 L404 -29 Q401.6 -34.8 401.6 -41.2 Q401.6 -47.6 406.2 -51.6 Q410.8 -55.6 416.9 -55.6 Q423 -55.6 427.2 -51.6 Q431.4 -47.6 431.4 -40.2 L431.4 -40.2 Q431.4 -28.8 424 -17.4 L424 -17.4 Q424.8 -17.2 426.4 -17.2 M420 -19.2 L420 -19.2 Q426.2 -29.6 426.2 -36.9 Q426.2 -44.2 422.6 -47.7 Q419 -51.2 415.6 -51.2 L415.6 -51.2 Q408.6 -51.2 408.6 -44 Q408.6 -36.8 411.8 -29.7 Q415 -22.6 420 -19.2 M398 -7.4 L398 -7.4 Q398 -3.4 403.2 -3.4 Q408.4 -3.4 416.4 -14 L416.4 -14 Q411 -16.8 406.8 -23.8 L406.8 -23.8 Q398 -14.2 398 -7.4 M478.7 -60.4 Q480.6 -60.4 481.7 -59.2 Q482.8 -58 482.8 -55.8 Q482.8 -53.6 479.8 -50.2 Q476.8 -46.8 474.6 -46.8 Q472.4 -46.8 471.4 -48.1 Q470.4 -49.4 470.4 -51.1 Q470.4 -52.8 473.6 -56.6 Q476.8 -60.4 478.7 -60.4 M490.8 -29.8 L495.2 -33.4 Q496.8 -34.4 497.7 -34.4 Q498.6 -34.4 498.6 -33.2 L498.6 -33.2 L498.6 -32.6 Q499.4 -32.6 487.9 -23.8 Q476.4 -15 463.3 -6.2 Q450.2 2.6 446.8 2.6 L446.8 2.6 Q441 2.6 441 -2.2 L441 -2.2 Q441 -8 451 -24.1 Q461 -40.2 465.6 -40.2 L465.6 -40.2 Q469 -40.2 469 -37.6 Q469 -35 459.8 -23.4 Q450.6 -11.8 450.6 -6.8 L450.6 -6.8 Q450.6 -4 452.7 -4 Q454.8 -4 463.2 -9.6 L463.2 -9.6 Q478.2 -19.6 490.8 -29.8 L490.8 -29.8 M473.6 0.2 L473.6 0.2 Q472.2 0.2 472.2 -1.2 L472.2 -1.2 Q472.2 -2 474.2 -4 L474.2 -4 Q479.6 -10 492.8 -20.2 L492.8 -20.2 Q495.4 -32 495.4 -33.4 Q495.4 -34.8 494.1 -35.8 Q492.8 -36.8 492.8 -37.3 Q492.8 -37.8 494 -39 L494 -39 Q499.4 -42.8 501.6 -42.8 L501.6 -42.8 Q504.6 -42.8 504.6 -39.6 L504.6 -39.6 Q504.6 -38 501.4 -26.8 L501.4 -26.8 Q526.2 -44.8 530.2 -44.8 L530.2 -44.8 Q531.4 -44.8 532.4 -43.7 Q533.4 -42.6 533.4 -41.8 L533.4 -41.8 Q533.4 -41.4 523.8 -36 Q514.2 -30.6 500 -20.6 L500 -20.6 Q498.6 -14.2 498.6 -10.6 L498.6 -10.6 Q498.6 -4 502 -4 L502 -4 Q504.6 -4 519 -12.8 L519 -12.8 Q530.6 -20.8 542 -30 L542 -30 L545.8 -33.2 Q547.2 -34.2 548.3 -34.2 Q549.4 -34.2 549.4 -32.6 L549.4 -32.6 L549.4 -32.4 Q508.6 1.2 499.2 1.2 L499.2 1.2 Q491.2 1.2 491.2 -8.6 L491.2 -8.6 Q491.2 -10.4 491.6 -14.4 L491.6 -14.4 Q483.2 -8.2 476.8 -1.8 L476.8 -1.8 Q474.4 0.2 473.6 0.2 M600 -28.6 L600 -28.6 L606.4 -38.4 Q605.8 -38.6 605.2 -38.6 L605.2 -38.6 Q596.8 -38.6 583.2 -25.8 Q569.6 -13 569.6 -7.8 L569.6 -7.8 Q569.6 -6.4 571.2 -6.4 L571.2 -6.4 Q576.2 -6.4 586.4 -14.9 Q596.6 -23.4 600 -28.6 M644.6 -32.8 L644.6 -32.4 Q603 1.2 594.2 1.2 L594.2 1.2 Q590.8 1.2 590.8 -2.8 Q590.8 -6.8 593.8 -16.2 L593.8 -16.2 Q593.8 -16.4 593.4 -16.4 L593.4 -16.4 Q570.4 2.6 562.8 2.6 L562.8 2.6 Q557.6 2.6 557.6 -1.2 L557.6 -1.2 Q557.6 -9.6 575.7 -25.8 Q593.8 -42 604.6 -42 L604.6 -42 Q606 -42 607.6 -40 L607.6 -40 Q612.2 -46.8 659.2 -113.8 L659.2 -113.8 Q664.2 -120 667.3 -120 Q670.4 -120 670.4 -118 L670.4 -118 Q670.4 -113 636 -70.8 L636 -70.8 Q623.2 -54.8 612.5 -37.5 Q601.8 -20.2 601.8 -11.2 L601.8 -11.2 Q601.8 -7.4 604 -7.4 L604 -7.4 Q606.6 -7.4 613.2 -12 L613.2 -12 Q626.8 -21.8 637 -30 L637 -30 L640.8 -33.2 Q642.2 -34.2 643.4 -34.2 Q644.6 -34.2 644.6 -32.8 L644.6 -32.8 M644.8 -2.6 L644.8 -2.6 Q644.8 -5.6 647.7 -10.4 Q650.6 -15.2 650.8 -16 Q651 -16.8 650.4 -16.8 Q649.8 -16.8 648.7 -15.7 Q647.6 -14.6 636.5 -7.3 Q625.4 0 621.2 0 L621.2 0 Q618.4 0 618.4 -3.6 Q618.4 -7.2 629.6 -22.2 Q640.8 -37.2 645.4 -37.2 L645.4 -37.2 Q646.4 -37.2 647.3 -36.3 Q648.2 -35.4 648.2 -34.9 Q648.2 -34.4 637.9 -22.6 Q627.6 -10.8 627.6 -7.4 L627.6 -7.4 Q627.6 -6.6 628.4 -6.6 L628.4 -6.6 Q632.2 -6.6 644.8 -16.8 Q657.4 -27 662.7 -32.6 Q668 -38.2 671 -38.2 Q674 -38.2 674 -35.6 L674 -35.6 Q674 -34 672.8 -32.4 Q671.6 -30.8 668.3 -26.7 Q665 -22.6 662.2 -19 L662.2 -19 Q654.4 -9 654.4 -6.5 Q654.4 -4 656.5 -4 Q658.6 -4 666.8 -9.6 L666.8 -9.6 Q682 -19.6 694.6 -29.8 L694.6 -29.8 L699 -33.4 Q700.4 -34.4 701.4 -34.4 Q702.4 -34.4 702.4 -33.2 L702.4 -33.2 L702.4 -32.6 Q703.2 -32.6 691.7 -23.8 Q680.2 -15 667.1 -6.2 Q654 2.6 650.6 2.6 L650.6 2.6 Q644.8 2.6 644.8 -2.6 M730 -72.8 L730 -72.8 Q740.6 -72.8 753.2 -76.2 L753.2 -76.2 Q776.8 -103.2 803.5 -121.9 Q830.2 -140.6 848.6 -140.6 L848.6 -140.6 Q857.8 -140.6 857.8 -136 L857.8 -136 Q857.8 -129.8 843.8 -118.2 Q829.8 -106.6 807.4 -94.4 Q785 -82.2 763.4 -75 L763.4 -75 Q747.2 -56.2 737.2 -38.6 Q727.2 -21 727.2 -9.6 L727.2 -9.6 Q727.2 6.4 747.6 6.4 L747.6 6.4 Q759 6.4 772.8 -0.8 Q786.6 -8 795.6 -15 L795.6 -15 Q797.6 -16.4 799.1 -16.4 Q800.6 -16.4 800.6 -14.8 L800.6 -14.8 Q800.6 -13.8 799.8 -13 L799.8 -13 Q790.4 -6.2 783.1 -1.8 Q775.8 2.6 764 6.9 Q752.2 11.2 741.4 11.2 L741.4 11.2 Q716.2 11.2 716.2 -8.2 L716.2 -8.2 Q716.2 -31.6 748.6 -70.8 L748.6 -70.8 Q739 -68.4 730.2 -67.8 L730.2 -67.8 Q727.8 -68.2 727.8 -70.4 Q727.8 -72.6 730 -72.8 M842.4 -135 L842.4 -135 Q830.6 -135 809.7 -119.3 Q788.8 -103.6 768.4 -80.8 L768.4 -80.8 Q787 -87.4 805.9 -98.1 Q824.8 -108.8 836.2 -118.3 Q847.6 -127.8 847.6 -132.2 L847.6 -132.2 Q847.6 -135 842.4 -135 M888.6 -29 L893.4 -33.2 Q895 -34.2 896.1 -34.2 Q897.2 -34.2 897.2 -32.8 L897.2 -32.8 L897.2 -32.4 Q876.4 -15.2 862.6 -6.6 Q848.8 2 837.6 2 L837.6 2 Q828.6 2 828.6 -7 L828.6 -7 Q818.8 2.2 810.6 2.2 L810.6 2.2 Q803 2.2 803 -6.3 Q803 -14.8 817.2 -29 L817.2 -29 Q814.8 -34.8 814.8 -41.2 Q814.8 -47.6 819.4 -51.6 Q824 -55.6 830.1 -55.6 Q836.2 -55.6 840.4 -51.6 Q844.6 -47.6 844.6 -40.2 L844.6 -40.2 Q844.6 -37 843.4 -31.4 L843.4 -31.4 Q854.8 -42.2 863.7 -42.2 Q872.6 -42.2 872.6 -36.4 L872.6 -36.4 Q872.6 -29.4 861.6 -21.1 Q850.6 -12.8 837.6 -12 L837.6 -12 Q837.4 -11.4 837.4 -10 L837.4 -10 Q837.4 -3.4 844.3 -3.4 Q851.2 -3.4 859.2 -8 L859.2 -8 Q874.8 -17.2 888.6 -29 L888.6 -29 M833.2 -19.2 L833.2 -19.2 Q839.4 -29.6 839.4 -36.9 Q839.4 -44.2 835.8 -47.7 Q832.2 -51.2 828.8 -51.2 L828.8 -51.2 Q821.8 -51.2 821.8 -44 Q821.8 -36.8 825 -29.7 Q828.2 -22.6 833.2 -19.2 M864.4 -32.6 L864.4 -32.6 Q864.4 -36.8 859.5 -36.8 Q854.6 -36.8 848.3 -30.4 Q842 -24 839 -16.8 L839 -16.8 Q850.6 -18.2 857.5 -23.1 Q864.4 -28 864.4 -32.6 M820 -23.8 L820 -23.8 Q811.2 -14.2 811.2 -7.4 L811.2 -7.4 Q811.2 -3.4 816.3 -3.4 Q821.4 -3.4 829.8 -14.2 L829.8 -14.2 Q824 -17.2 820 -23.8 M897.6 -2.6 L897.6 -2.6 Q897.6 -5.6 900.5 -10.4 Q903.4 -15.2 903.6 -16 Q903.8 -16.8 903.2 -16.8 Q902.6 -16.8 901.5 -15.7 Q900.4 -14.6 889.3 -7.3 Q878.2 0 874 0 L874 0 Q871.2 0 871.2 -3.6 Q871.2 -7.2 882.4 -22.2 Q893.6 -37.2 898.2 -37.2 L898.2 -37.2 Q899.2 -37.2 900.1 -36.3 Q901 -35.4 901 -34.9 Q901 -34.4 890.7 -22.6 Q880.4 -10.8 880.4 -7.4 L880.4 -7.4 Q880.4 -6.6 881.2 -6.6 L881.2 -6.6 Q885 -6.6 897.6 -16.8 Q910.2 -27 915.5 -32.6 Q920.8 -38.2 923.8 -38.2 Q926.8 -38.2 926.8 -35.6 L926.8 -35.6 Q926.8 -34 925.6 -32.4 Q924.4 -30.8 921.1 -26.7 Q917.8 -22.6 915 -19 L915 -19 Q907.2 -9 907.2 -6.5 Q907.2 -4 909.3 -4 Q911.4 -4 919.6 -9.6 L919.6 -9.6 Q934.8 -19.6 947.4 -29.8 L947.4 -29.8 L951.8 -33.4 Q953.2 -34.4 954.2 -34.4 Q955.2 -34.4 955.2 -33.2 L955.2 -33.2 L955.2 -32.6 Q956 -32.6 944.5 -23.8 Q933 -15 919.9 -6.2 Q906.8 2.6 903.4 2.6 L903.4 2.6 Q897.6 2.6 897.6 -2.6 M991.4 -29.8 L995.6 -33.2 Q997 -34.2 998.2 -34.2 Q999.4 -34.2 999.4 -32.8 L999.4 -32.8 L999.4 -32.4 Q984.4 -20.4 969.8 -9.9 Q955.2 0.6 948.4 0.6 L948.4 0.6 Q943.4 0.6 943.4 -4.8 Q943.4 -10.2 948.2 -15.6 Q953 -21 957.7 -25 Q962.4 -29 962.4 -30.3 Q962.4 -31.6 960.9 -33.3 Q959.4 -35 958.4 -35.6 L958.4 -35.6 Q955 -32.2 943.6 -23.2 L943.6 -23.2 L942.8 -26.2 Q955.4 -36.2 957.4 -39.6 L957.4 -39.6 L957.4 -41.4 Q957.4 -46.4 958.4 -48.2 Q959.4 -50 963.2 -53.2 Q967 -56.4 968.4 -56.4 Q969.8 -56.4 970.9 -55.4 Q972 -54.4 972 -53.4 Q972 -52.4 971.3 -51.1 Q970.6 -49.8 969.9 -48.9 Q969.2 -48 968 -46.7 Q966.8 -45.4 966.5 -44.9 Q966.2 -44.4 965.9 -43.2 Q965.6 -42 964.6 -41.2 Q963.6 -40.4 963.6 -39.2 Q963.6 -38 965.2 -33.9 Q966.8 -29.8 966.8 -27.9 Q966.8 -26 959.4 -18.9 Q952 -11.8 952 -7.4 L952 -7.4 Q952 -5 954.2 -5 L954.2 -5 Q957 -5 964.6 -10 L964.6 -10 L967 -11.6 Q980 -20.6 991.4 -29.8 L991.4 -29.8"/>
+        <g transform="translate(956.0,-226.04) scale(0.42)">
+          <path id="heartPath" d="M215 345 C 160 290 150 180 163 120 C 172 75 195 55 215 58 C 232 62 248 140 250 208 C 253 140 300 55 345 52 C 372 50 372 100 368 140 C 364 220 280 300 215 345 Z M215 345 C 195 368 235 372 210 390 C 180 412 135 415 105 445 C 92 458 92 468 100 462" fill="none" stroke="#D4AF6A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="pen-dot" aria-hidden="true"></div>
+    </div>
+    <div class="subtitle">Wedding Planner</div>
+    <div class="rule bottom"></div>
+  </div>
+
+
+  <div id="app"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ---------- Email configuration ---------- */
+/* À remplir une fois le compte EmailJS créé (emailjs.com) :
+   1. Créer un Service (connecté à la boîte mail de la wedding planner)
+   2. Créer un Template avec les variables : from_name, from_email, to_name, message
+   3. Remplacer les 3 valeurs ci-dessous par celles fournies par EmailJS */
+const EMAILJS_CONFIG = {
+  serviceId: 'YOUR_SERVICE_ID',
+  templateId: 'YOUR_TEMPLATE_ID',
+  publicKey: 'YOUR_PUBLIC_KEY',
+};
+function emailjsIsConfigured(){
+  return !/^YOUR_/.test(EMAILJS_CONFIG.serviceId) && !/^YOUR_/.test(EMAILJS_CONFIG.templateId) && !/^YOUR_/.test(EMAILJS_CONFIG.publicKey);
+}
+
+/* ---------- Schema ---------- */
+const RADIO = 'radio', CHECK = 'checkbox', TEXT = 'text', AREA = 'textarea';
+
+const CHAPTERS = [
+  {
+    id:'contact', kicker:'Avant de commencer', title:'Faisons connaissance',
+    intro:true,
+    fields:[
+      {id:'p1_nom', label:'Nom et prénom', type:TEXT, person:1},
+      {id:'p1_tel', label:'Téléphone', type:TEXT, person:1},
+      {id:'p1_email', label:'Email', type:TEXT, person:1},
+      {id:'p1_metier', label:'Métier', type:TEXT, person:1},
+      {id:'p1_naissance', label:'Date de naissance', type:TEXT, person:1, placeholder:'jj/mm/aaaa'},
+      {id:'p2_nom', label:'Nom et prénom', type:TEXT, person:2},
+      {id:'p2_tel', label:'Téléphone', type:TEXT, person:2},
+      {id:'p2_email', label:'Email', type:TEXT, person:2},
+      {id:'p2_metier', label:'Métier', type:TEXT, person:2},
+      {id:'p2_naissance', label:'Date de naissance', type:TEXT, person:2, placeholder:'jj/mm/aaaa'},
+      {id:'adresse', label:'Adresse', type:TEXT},
+    ]
+  },
+  {
+    id:'ch1', num:1, title:'À propos de vous',
+    fields:[
+      {id:'histoire', label:'Pouvez-vous me parler un peu de vous deux ?', hint:'votre histoire, ce qui vous relie, vos passions…', type:AREA},
+      {id:'rencontre', label:'Comment vous êtes-vous rencontrés ?', type:AREA},
+      {id:'inspirations', label:'Quelles sont vos inspirations de lieux ou d’univers ?', hint:'voyages, marques, hôtels, ambiances…', type:AREA},
+      {id:'lieu_symbole', label:'Y a-t-il un endroit qui symbolise votre couple ?', hint:'ville, paysage, souvenir, pays, maison de famille…', type:AREA},
+      {id:'gouts_musicaux', label:'Quels sont vos goûts musicaux ?', type:AREA},
+      {id:'chanson', label:'Quelle chanson vous représente le mieux ?', type:TEXT},
+      {id:'mot_amour', label:'Si vous deviez choisir un mot qui symbolise votre amour, lequel serait-il ?', type:TEXT},
+      {id:'jour_imagine', label:'En quelques mots, comment imaginez-vous le jour de votre mariage ?', type:AREA},
+      {id:'atmosphere', label:'Quelle atmosphère souhaitez-vous créer ?', type:CHECK,
+        options:['Intimiste','Élégante et raffinée','Conviviale et joyeuse','Bohème et naturelle','Festive et dansante','Autre']},
+      {id:'atmosphere_autre', label:'Précisez', type:TEXT, showIf:{field:'atmosphere', includes:'Autre'}},
+      {id:'priorite', label:'Qu’est-ce qui compte le plus pour vous dans cette journée ?', hint:'l’émotion, la fête, la beauté du lieu, la gastronomie, la simplicité, les souvenirs…', type:AREA},
+      {id:'ressenti_invites', label:'Qu’aimeriez-vous que vos invités ressentent pendant votre mariage ?', type:AREA},
+      {id:'trois_mots', label:'Si vous deviez décrire votre mariage idéal en trois mots ?', type:TEXT},
+      {id:'emotion', label:'Qu’est-ce qui vous émeut le plus quand vous pensez à votre mariage ?', type:AREA},
+      {id:'moment_attendu', label:'Y a-t-il un moment que vous attendez particulièrement ?', hint:'entrée, discours, soirée, cérémonie…', type:AREA},
+      {id:'redoute', label:'Que redoutez-vous le plus dans l’organisation ?', hint:'stress, manque de temps, etc.', type:AREA},
+      {id:'surprise_invites', label:'Voulez-vous surprendre vos invités avec une expérience originale ?', hint:'mise en scène, danse, feux d’artifice, dîner à thème, signature olfactive, bar à champagne, coin lounge…', type:AREA},
+    ]
+  },
+  {
+    id:'ch2', num:2, title:'Cérémonies & Organisation',
+    fields:[
+      {id:'date_fixee', label:'Avez-vous déjà fixé une date ou une période ?', type:CHECK, options:['Oui','Non, mais nous avons une période en tête']},
+      {id:'duree', label:'Combien de temps dure le mariage ?', type:CHECK, options:['1 journée','1 week-end','Plusieurs jours']},
+      {id:'plusieurs_jours', label:'Si le mariage s’étend sur plusieurs jours, précisez', type:AREA, showIf:{field:'duree', includes:'Plusieurs jours'}},
+      {id:'localisation', label:'En termes de localisation, jusqu’où pouvons-nous aller pour le lieu ?', hint:'ex : dans le Var, Provence, Sud-Ouest, etc.', type:TEXT},
+      {id:'hebergement', label:'Faut-il prévoir des hébergements sur place ?', type:CHECK, options:['Oui','Non']},
+      {id:'hebergement_nb', label:'Pour environ combien de personnes ?', type:TEXT, showIf:{field:'hebergement', includes:'Oui'}},
+      {id:'welcome', label:'Souhaitez-vous un welcome dinner la veille ou un brunch le lendemain ?', type:CHECK, options:['Dîner la veille','Brunch le lendemain','Les deux','Aucun']},
+      {id:'invites_adultes', label:'Combien d’invités adultes prévoyez-vous ?', type:TEXT},
+      {id:'invites_enfants', label:'Combien d’invités enfants prévoyez-vous ?', type:TEXT},
+      {id:'type_ceremonie', label:'Quel(s) type(s) de cérémonie souhaitez-vous ?', type:CHECK, options:['Mairie','Religieuse','Laïque','Autre']},
+      {id:'type_ceremonie_autre', label:'Précisez', type:TEXT, showIf:{field:'type_ceremonie', includes:'Autre'}},
+      {id:'lieux_connus', label:'Connaissez-vous déjà les lieux des cérémonies ?', type:AREA},
+      {id:'horaires', label:'Avez-vous déjà des horaires prévus ?', hint:'mairie, cérémonie, réception…', type:AREA},
+    ]
+  },
+  {
+    id:'ch3', num:3, title:'Lieu de réception',
+    fields:[
+      {id:'lieu_trouve', label:'Avez-vous déjà trouvé votre lieu de réception ?', type:CHECK, options:['Oui','Non']},
+      {id:'lieu_envies', label:'Si non, précisez vos envies', type:AREA, showIf:{field:'lieu_trouve', includes:'Non'}},
+      {id:'type_lieu', label:'Quel type de lieu vous attire le plus ?', type:CHECK, options:['Château','Domaine','Bergerie','Autre']},
+      {id:'type_lieu_autre', label:'Précisez', type:TEXT, showIf:{field:'type_lieu', includes:'Autre'}},
+    ]
+  },
+  {
+    id:'ch4', num:4, title:'Traiteur & Réception',
+    fields:[
+      {id:'formule', label:'Quelle formule vous attire le plus ?', type:CHECK, options:['Service à table','Buffet','Cocktail dînatoire','À définir ensemble']},
+      {id:'nb_vin_honneur', label:'Combien de personnes au vin d’honneur ?', type:TEXT},
+      {id:'animations_culinaires', label:'Souhaitez-vous des animations culinaires lors du vin d’honneur ?', hint:'ateliers, bars à thème…', type:CHECK, options:['Oui','Non','À discuter']},
+      {id:'nb_plats', label:'Combien de plats souhaitez-vous au dîner ?', type:CHECK, options:['Entrée + plat + dessert','Entrée + deux plats + dessert','Autre']},
+      {id:'nb_plats_autre', label:'Précisez', type:TEXT, showIf:{field:'nb_plats', includes:'Autre'}},
+      {id:'dessert_envies', label:'Des envies particulières pour le dessert ou la pièce montée ?', type:AREA},
+      {id:'welcome_dinner_details', label:'Si welcome dinner, pour combien de personnes et quel style aimeriez-vous ?', hint:'foodtruck, brasero, etc.', type:AREA},
+      {id:'brunch_details', label:'Si brunch du lendemain, pour combien de personnes et quel style ?', hint:'foodtruck, brunch, brasero…', type:AREA},
+    ]
+  },
+  {
+    id:'ch5', num:5, title:'Décoration & Ambiance',
+    fields:[
+      {id:'theme', label:'Avez-vous défini un thème ou une ambiance décorative ?', type:AREA},
+      {id:'pinterest', label:'Avez-vous un tableau Pinterest ou des inspirations à partager ?', type:AREA, placeholder:'lien ou description'},
+      {id:'couleurs_fleurs', label:'Avez-vous des couleurs ou des fleurs que vous aimez particulièrement ?', type:AREA},
+      {id:'matieres', label:'Quelles matières ou textures aimez-vous ?', hint:'bois, lin, doré, marbre, cristal, fleurs séchées…', type:AREA},
+      {id:'ambiance_lumiere', label:'Préférez-vous une ambiance lumineuse et claire, ou plus feutrée et intimiste ?', type:AREA},
+      {id:'saison', label:'Y a-t-il une saison ou une lumière que vous adorez particulièrement ?', type:AREA},
+      {id:'palette', label:'Quelle palette de couleurs vous attire naturellement ?', hint:'neutres, poudrées, contrastées, naturelles, dorées…', type:AREA},
+      {id:'fleurir_espaces', label:'Souhaitez-vous fleurir certains espaces particuliers ?', type:CHECK, options:['Voitures','Cérémonies','Arche / allée','Panneau de bienvenue','Plan de tables','Tables','Autre']},
+      {id:'fleurir_autre', label:'Précisez', type:TEXT, showIf:{field:'fleurir_espaces', includes:'Autre'}},
+      {id:'sortie_ceremonie', label:'Avez-vous imaginé votre sortie de cérémonie ?', type:CHECK, options:['Pétales','Bulles','Confettis','Autre']},
+      {id:'sortie_autre', label:'Précisez', type:TEXT, showIf:{field:'sortie_ceremonie', includes:'Autre'}},
+    ]
+  },
+  {
+    id:'ch6', num:6, title:'Animation & Ambiance musicale',
+    fields:[
+      {id:'dj_ceremonie_laique', label:'Si cérémonie laïque, le DJ doit-il s’occuper des musiques et fournir du matériel ?', hint:'enceinte, micro', type:AREA},
+      {id:'ambiance_vin_honneur', label:'Quelle ambiance musicale imaginez-vous pour le vin d’honneur ?', type:CHECK, options:['Live band','Chanteur / chanteuse','Groupe gospel','Playlist douce','Autre']},
+      {id:'ambiance_vin_honneur_autre', label:'Précisez', type:TEXT, showIf:{field:'ambiance_vin_honneur', includes:'Autre'}},
+      {id:'soiree_dansante', label:'Et pour la soirée dansante ?', type:CHECK, options:['DJ','Groupe live','Les deux','Autre']},
+      {id:'soiree_dansante_autre', label:'Précisez', type:TEXT, showIf:{field:'soiree_dansante', includes:'Autre'}},
+      {id:'moment_familles', label:'Souhaitez-vous prévoir un moment particulier pour vos familles ?', hint:'toasts, discours, remerciements…', type:AREA},
+      {id:'traditions', label:'Avez-vous des traditions, rituels ou symboles que vous aimeriez intégrer ?', type:AREA},
+      {id:'chanson_ouverture', label:'Avez-vous déjà une chanson symbolique pour votre couple ou votre ouverture de bal ?', type:TEXT},
+      {id:'autres_animations', label:'Souhaitez-vous intégrer d’autres animations ?', hint:'photobooth, feu d’artifice, jeux, surprises…', type:AREA},
+    ]
+  },
+  {
+    id:'ch7', num:7, title:'Préparatifs des mariés',
+    fields:[
+      {id:'matinee', label:'Comment imaginez-vous votre matinée du mariage ?', type:CHECK, options:['Calme et intimiste','En famille / entre ami·es','Pleine d’émotions','Autre']},
+      {id:'matinee_autre', label:'Précisez', type:TEXT, showIf:{field:'matinee', includes:'Autre'}},
+      {id:'coiffeuse', label:'Avez-vous déjà une coiffeuse / maquilleuse ?', type:CHECK, options:['Oui','Non — je souhaite des recommandations']},
+      {id:'atmosphere_beaute', label:'Quelle atmosphère souhaitez-vous pour votre mise en beauté ?', hint:'naturelle, sophistiquée, bohème, glamour…', type:AREA},
+      {id:'retouche_beaute', label:'Prévoyez-vous une retouche beauté en cours de journée ou pour la soirée ?', type:AREA},
+      {id:'robe', label:'Avez-vous déjà trouvé votre créatrice ou boutique de robe de mariée ?', type:AREA},
+      {id:'changement_tenue', label:'Faut-il prévoir du temps pour des changements de tenue tout au long de la journée ?', type:AREA},
+      {id:'costume', label:'Avez-vous déjà trouvé votre créateur ou boutique de costume ?', type:AREA},
+      {id:'proches_preparent', label:'Souhaitez-vous que vos proches se préparent avec vous ?', type:CHECK, options:['Oui','Non']},
+      {id:'qui_habille', label:'Qui vous aidera à vous habiller ?', hint:'robe, costume, accessoires', type:AREA},
+      {id:'first_look', label:'Souhaitez-vous faire un first look ?', hint:'découverte avant la cérémonie', type:CHECK, options:['Oui','Non','À réfléchir']},
+      {id:'transport', label:'Prévoyez-vous de louer une voiture ou un transport particulier pour la journée ?', type:AREA},
+    ]
+  },
+  {
+    id:'ch8', num:8, title:'Photo, vidéo & souvenirs',
+    fields:[
+      {id:'photographe', label:'Avez-vous déjà trouvé un photographe ?', type:CHECK, options:['Oui','Non — à recommander']},
+      {id:'style_photo', label:'Quel style vous attire le plus ?', type:CHECK, options:['Lumineux et naturel','Artistique et contrasté','Reportage spontané','Autre']},
+      {id:'style_photo_autre', label:'Précisez', type:TEXT, showIf:{field:'style_photo', includes:'Autre'}},
+      {id:'seance_engagement', label:'Souhaitez-vous une séance d’engagement avant le mariage ?', type:CHECK, options:['Oui','Non','Peut-être']},
+      {id:'videaste', label:'Souhaitez-vous un vidéaste ?', type:CHECK, options:['Oui','Non']},
+      {id:'content_creator', label:'Souhaitez-vous un Wedding Content Creator ?', type:CHECK, options:['Oui','Non']},
+    ]
+  },
+  {
+    id:'ch9', num:9, title:'Papeterie & petits détails',
+    fields:[
+      {id:'faire_part', label:'Quel type de faire-part préférez-vous ?', type:CHECK, options:['Papier','Digital','Les deux']},
+      {id:'style_papier', label:'Si papier, quel style vous inspire ?', type:CHECK, options:['Cachet de cire','Calligraphie','Minimaliste moderne','Champêtre','Autre']},
+      {id:'style_papier_autre', label:'Précisez', type:TEXT, showIf:{field:'style_papier', includes:'Autre'}},
+      {id:'plan_table', label:'Avez-vous déjà réfléchi à la présentation du plan de table ?', type:AREA},
+      {id:'cadeau_invites', label:'Souhaitez-vous offrir un cadeau à vos invités ?', type:CHECK, options:['Oui — j’ai une idée','Oui — mais je cherche l’inspiration','Non']},
+      {id:'equipe_deco', label:'Avez-vous prévu une équipe pour installer / désinstaller la décoration ?', type:CHECK, options:['Oui','Non','À prévoir']},
+    ]
+  },
+  {
+    id:'ch10', num:10, title:'Budget & logistique',
+    fields:[
+      {id:'budget', label:'Avez-vous défini un budget global pour votre mariage ?', type:AREA},
+      {id:'temps_forts', label:'Souhaitez-vous des temps forts particuliers ?', hint:'discours, surprises, danse des témoins, feux d’artifice, lâcher de lanternes…', type:AREA},
+      {id:'invites_loin', label:'Y aura-t-il des invités venant de loin ?', hint:'nécessité d’accueil ou de transfert', type:AREA},
+      {id:'garde_enfants', label:'Souhaitez-vous prévoir un service de garde ou d’animation enfant ?', type:CHECK, options:['Oui','Non','À discuter']},
+      {id:'prestataires_reserves', label:'Avez-vous déjà réservé certains prestataires ?', type:CHECK, options:['Lieu','Traiteur','Photographe','DJ / groupe','Autre']},
+      {id:'prestataires_autre', label:'Précisez', type:TEXT, showIf:{field:'prestataires_reserves', includes:'Autre'}},
+      {id:'role_ideal', label:'Comment imaginez-vous mon rôle idéal à vos côtés ?', type:AREA},
+      {id:'moyen_contact', label:'Préférez-vous échanger plutôt par mail, téléphone, ou WhatsApp ?', type:CHECK, options:['Mail','Téléphone','WhatsApp']},
+      {id:'moodboard', label:'Avez-vous un moodboard, un dossier Pinterest ou un dossier partagé pour vos inspirations ?', type:AREA, placeholder:'lien ou description'},
+    ]
+  },
+  {
+    id:'final', title:'Pour terminer…', kicker:'Une dernière question',
+    fields:[
+      {id:'signification', label:'Que signifie pour vous « le Choix du Cœur » ?', type:AREA},
+      {id:'notes', label:'Notes libres', hint:'tout ce que vous souhaitez ajouter', type:AREA},
+    ]
+  },
+];
+
+const TOTAL_STEPS = CHAPTERS.length;
+let current = 0;
+let answers = {};
+let saveTimer = null;
+
+/* ---------- Persistence (personal, per-browser draft only) ---------- */
+async function loadDraft(){
+  try{
+    const res = await window.storage.get('lcdc_reponses', false);
+    if(res && res.value) answers = JSON.parse(res.value);
+  }catch(e){ /* no draft yet */ }
+}
+function saveDraft(){
+  clearTimeout(saveTimer);
+  const note = document.getElementById('saveNote');
+  saveTimer = setTimeout(async ()=>{
+    try{
+      await window.storage.set('lcdc_reponses', JSON.stringify(answers), false);
+      if(note){ note.textContent = 'Brouillon enregistré'; note.style.opacity='1';
+        setTimeout(()=>{ if(note) note.style.opacity='0'; }, 1600); }
+    }catch(e){ /* best effort */ }
+  }, 400);
+}
+
+/* ---------- Rendering ---------- */
+function fieldVisible(f){
+  if(!f.showIf) return true;
+  const val = answers[f.showIf.field];
+  if(f.showIf.eq) return val === f.showIf.eq;
+  if(f.showIf.includes) return Array.isArray(val) && val.includes(f.showIf.includes);
+  return true;
+}
+
+function renderField(f){
+  const val = answers[f.id];
+  let control = '';
+  if(f.type === TEXT){
+    control = `<input type="text" data-id="${f.id}" placeholder="${f.placeholder||''}" value="${(val||'').replace(/"/g,'&quot;')}">`;
+  } else if(f.type === AREA){
+    control = `<textarea data-id="${f.id}" placeholder="${f.placeholder||''}">${val||''}</textarea>`;
+  } else if(f.type === CHECK){
+    const arr = Array.isArray(val) ? val : [];
+    const heartIcon = '<svg viewBox="0 0 32 28"><path d="M16 25 C 4 16 1 9 6 4 C 10 0 15 2 16 8 C 17 2 22 0 26 4 C 31 9 28 16 16 25 Z"/></svg>';
+    control = `<div class="chip-group" data-id="${f.id}">` +
+      f.options.map(o=>`<div class="chip ${arr.includes(o)?'selected':''}" data-val="${o}"><span class="chip-badge">${heartIcon}</span>${o}</div>`).join('') +
+      `</div>`;
+  }
+  const cls = f.showIf ? 'field autre-input' : 'field';
+  const visible = fieldVisible(f);
+  const showAttr = f.showIf ? ` data-show-field="${f.showIf.field}"` : '';
+  return `<div class="${cls}" id="fw-${f.id}"${showAttr} style="${visible ? '' : 'display:none;'}">
+      <label class="field-label">${f.label}</label>
+      ${f.hint ? `<span class="field-hint">${f.hint}</span>` : ''}
+      ${control}
+    </div>`;
+}
+
+function renderChapter(ch){
+  if(ch.id === 'contact'){
+    const p1 = ch.fields.filter(f=>f.person===1);
+    const p2 = ch.fields.filter(f=>f.person===2);
+    const adresse = ch.fields.find(f=>!f.person);
+    return `<div class="two-col">
+        <div><div class="person-heading">Partenaire 1</div>${p1.map(renderField).join('')}</div>
+        <div><div class="person-heading">Partenaire 2</div>${p2.map(renderField).join('')}</div>
+      </div>
+      <div style="margin-top:6px">${renderField(adresse)}</div>`;
+  }
+  return ch.fields.map(renderField).join('');
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(current === TOTAL_STEPS){ renderRecap(app); return; }
+
+  const ch = CHAPTERS[current];
+  const stepLabel = ch.num ? `Chapitre ${ch.num} / 10` : ch.kicker;
+
+  let dots = '';
+  for(let i=1;i<=10;i++){
+    const chIdx = CHAPTERS.findIndex(c=>c.num===i);
+    const cls = chIdx < current ? 'done' : (chIdx === current ? 'active' : '');
+    dots += `<div class="dot ${cls}"></div>`;
+  }
+
+  app.innerHTML = `
+    <div class="step-label">${stepLabel}</div>
+    <div class="chapter-title">${ch.title}</div>
+    ${ch.intro ? `<div class="intro-note">Je suis <strong>ravie</strong> de vous accompagner dans cette belle aventure !<br><br>Ce formulaire va me permettre d'en apprendre un peu plus sur vous, vos envies et votre vision du mariage, afin de vous proposer un accompagnement sur mesure et un devis au plus juste.<br><br>Prenez votre temps, répondez avec le cœur.<br>(Cela prend environ 10 à 15 minutes.)</div>` : ''}
+    <div class="progress-row">${dots}</div>
+    <div class="card">
+      ${renderChapter(ch)}
+      <div class="nav-row">
+        <button class="nav-link ${current===0?'disabled':''}" id="prevBtn"><span class="arrow">←</span> Précédent</button>
+        <button class="nav-link" id="nextBtn">${current===TOTAL_STEPS-1?'Voir le récapitulatif':'Suivant'} <span class="arrow">→</span></button>
+      </div>
+    </div>
+    <div class="save-note" id="saveNote"></div>
+  `;
+
+  bindInputs();
+  document.getElementById('prevBtn').onclick = ()=>{ if(current>0){ current--; render(); window.scrollTo(0,0);} };
+  document.getElementById('nextBtn').onclick = ()=>{ current++; render(); window.scrollTo(0,0); };
+}
+
+function bindInputs(){
+  document.querySelectorAll('input[type=text], textarea').forEach(el=>{
+    el.addEventListener('input', ()=>{
+      answers[el.dataset.id] = el.value;
+      saveDraft();
+    });
+  });
+  document.querySelectorAll('.chip-group').forEach(group=>{
+    const id = group.dataset.id;
+    group.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const v = chip.dataset.val;
+        const arr = Array.isArray(answers[id]) ? answers[id] : [];
+        if(arr.includes(v)){
+          answers[id] = arr.filter(x=>x!==v);
+          chip.classList.remove('selected');
+        } else {
+          answers[id] = [...arr, v];
+          chip.classList.add('selected');
+        }
+        saveDraft();
+        updateConditionals(id);
+      });
+    });
+  });
+}
+
+function updateConditionals(changedId){
+  const ch = CHAPTERS[current];
+  if(!ch || !ch.fields) return;
+  ch.fields.forEach(f=>{
+    if(f.showIf && f.showIf.field === changedId){
+      const wrap = document.getElementById('fw-'+f.id);
+      if(wrap) wrap.style.display = fieldVisible(f) ? '' : 'none';
+    }
+  });
+}
+
+/* ---------- Recap ---------- */
+function buildRecapText(){
+  let lines = [];
+  lines.push('LE CHOIX DU CŒUR — Formulaire de découverte');
+  lines.push('='.repeat(44));
+  CHAPTERS.forEach(ch=>{
+    const parts = [];
+    if(ch.id === 'contact'){
+      ['p1','p2'].forEach((p,i)=>{
+        const nom = answers[`${p}_nom`];
+        if(!nom && !answers[`${p}_email`] && !answers[`${p}_tel`]) return;
+        parts.push(`Partenaire ${i+1} — ${answers[`${p}_nom`]||''} | Tél: ${answers[`${p}_tel`]||''} | Email: ${answers[`${p}_email`]||''} | Métier: ${answers[`${p}_metier`]||''} | Naissance: ${answers[`${p}_naissance`]||''}`);
+      });
+      if(answers.adresse) parts.push(`Adresse : ${answers.adresse}`);
+    } else {
+      ch.fields.forEach(f=>{
+        if(!fieldVisible(f)) return;
+        const v = answers[f.id];
+        if(v === undefined || v === '' || (Array.isArray(v) && v.length===0)) return;
+        const val = Array.isArray(v) ? v.join(', ') : v;
+        parts.push(`Q: ${f.label}\nR: ${val}`);
+      });
+    }
+    if(parts.length){
+      lines.push('');
+      lines.push(`— ${ch.title.toUpperCase()} —`);
+      lines.push(parts.join('\n\n'));
+    }
+  });
+  return lines.join('\n');
+}
+
+function renderRecap(app){
+  let html = `<div class="chapter-title" style="margin-top:0">Récapitulatif</div>
+    <div class="chapter-kicker">Voici l'ensemble de vos réponses</div>
+    <div class="card recap">`;
+
+  CHAPTERS.forEach(ch=>{
+    let block = '';
+    if(ch.id === 'contact'){
+      ['p1','p2'].forEach((p,i)=>{
+        if(!answers[`${p}_nom`] && !answers[`${p}_email`]) return;
+        block += `<div class="qa"><div class="q">Partenaire ${i+1}</div><div class="a">${answers[`${p}_nom`]||'—'} · ${answers[`${p}_tel`]||'—'} · ${answers[`${p}_email`]||'—'} · ${answers[`${p}_metier`]||'—'}</div></div>`;
+      });
+      if(answers.adresse) block += `<div class="qa"><div class="q">Adresse</div><div class="a">${answers.adresse}</div></div>`;
+    } else {
+      ch.fields.forEach(f=>{
+        if(!fieldVisible(f)) return;
+        const v = answers[f.id];
+        if(v === undefined || v === '' || (Array.isArray(v) && v.length===0)) return;
+        const val = Array.isArray(v) ? v.join(', ') : v;
+        block += `<div class="qa"><div class="q">${f.label}</div><div class="a">${val}</div></div>`;
+      });
+    }
+    if(block) html += `<h3>${ch.title}</h3>${block}`;
+  });
+
+  html += `</div>
+    <div class="closing-msg">
+      Merci infiniment d'avoir pris le temps de répondre à ces questions.<br>
+      Vos réponses permettent d'imaginer un mariage sur mesure, élégant et fidèle à votre histoire.
+    </div>
+    <div class="action-row">
+      <button class="btn primary" id="sendBtn">Envoyer mes réponses</button>
+      <button class="btn" id="editBtn">Modifier mes réponses</button>
+    </div>
+    <div class="save-note" id="saveNote2" style="margin-top:14px"></div>`;
+
+  app.innerHTML = html;
+
+  document.getElementById('editBtn').onclick = ()=>{ current = 0; render(); window.scrollTo(0,0); };
+
+  document.getElementById('sendBtn').onclick = async ()=>{
+    const btn = document.getElementById('sendBtn');
+    const note = document.getElementById('saveNote2');
+
+    btn.disabled = true;
+    btn.classList.add('is-sending');
+    btn.innerHTML = '<span class="btn-spinner"></span> Envoi en cours…';
+    note.textContent = '';
+    note.style.opacity = '0';
+
+    const nom1 = answers.p1_nom || '';
+    const nom2 = answers.p2_nom || '';
+    const configured = emailjsIsConfigured() && typeof emailjs !== 'undefined';
+
+    if(!configured){
+      // Mode aperçu : pas encore relié à un service d'envoi réel.
+      // On simule quand même l'attente + la confirmation pour prévisualiser l'expérience.
+      await new Promise(r=>setTimeout(r, 1100));
+      renderConfirmation(document.getElementById('app'), { demo:true });
+      window.scrollTo(0,0);
+      return;
+    }
+
+    try{
+      await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, {
+        from_name: [nom1, nom2].filter(Boolean).join(' & ') || 'Futurs mariés',
+        from_email: answers.p1_email || answers.p2_email || '',
+        to_name: 'Le Choix du Cœur',
+        message: buildRecapText(),
+      }, { publicKey: EMAILJS_CONFIG.publicKey });
+
+      renderConfirmation(document.getElementById('app'), { demo:false });
+      window.scrollTo(0,0);
+    }catch(e){
+      btn.disabled = false;
+      btn.classList.remove('is-sending');
+      btn.textContent = 'Envoyer mes réponses';
+      note.textContent = "L'envoi a échoué. Vérifiez votre connexion et réessayez.";
+      note.style.opacity = '1';
+    }
+  };
+}
+
+function renderConfirmation(app, opts){
+  const demo = opts && opts.demo;
+  app.innerHTML = `
+    <div class="card confirm-card" style="text-align:center;">
+      <div class="confirm-badge">
+        <svg viewBox="0 0 32 28"><path d="M16 25 C 4 16 1 9 6 4 C 10 0 15 2 16 8 C 17 2 22 0 26 4 C 31 9 28 16 16 25 Z" fill="#C9A055"/></svg>
+      </div>
+      <div class="chapter-title" style="margin-top:0;">Merci !</div>
+      <div class="closing-msg" style="margin-top:6px;">
+        Vos réponses ont bien été envoyées à votre wedding planner.<br>
+        Elle reviendra vers vous très vite pour imaginer votre mariage sur mesure.
+      </div>
+      ${demo ? `<div class="demo-note">Aperçu : ce bouton n'est pas encore relié à un service d'envoi réel, donc aucun email n'a été envoyé pour de vrai. Complète <code>EMAILJS_CONFIG</code> en haut du fichier pour l'activer.</div>` : ''}
+    </div>`;
+}
+
+/* ---------- Letterhead animation ---------- */
+function initLetterheadAnimation(){
+  const heartPath = document.getElementById('heartPath');
+  if(!heartPath) return;
+  const reducedMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+  let len = 200;
+  try{ len = heartPath.getTotalLength(); }catch(e){ /* fallback length */ }
+  if(reducedMotion){
+    heartPath.style.strokeDasharray = 'none';
+    heartPath.style.strokeDashoffset = '0';
+    return;
+  }
+  heartPath.style.strokeDasharray = len;
+  heartPath.style.strokeDashoffset = len;
+  setTimeout(()=>{
+    heartPath.style.transition = 'stroke-dashoffset 1s cubic-bezier(.65,.05,.36,1)';
+    heartPath.style.strokeDashoffset = '0';
+  }, 1750);
+}
+
+/* ---------- Init ---------- */
+(async function init(){
+  try{ initLetterheadAnimation(); }catch(e){ /* letterhead animation is decorative only */ }
+  await loadDraft();
+  render();
+})();
+</script>
+</body>
+</html>
